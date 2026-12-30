@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="간호학과 교과목 강의 홈페이지 — 교수자 소개, 담당 교과목, 주차별 강의, 연구 실적, 자료실, 공지사항" />
+<link rel="icon" href="data:," />
+<title>간호학과 강의 홈페이지</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<style>
+/* ============================================================
+   Figma 디자인 가이드(DESIGN-figma.md) 적용 토큰
+   - 흰 캔버스 + 검은 잉크, 파스텔 컬러 블록, 50px 알약 버튼
+   - 큰 카드 24px / 작은 타일 8px, 그림자 최소, 얇은 경계선
+   - figmaSans → Pretendard(한글) + Inter(영문·숫자), 라벨은 모노
+   ============================================================ */
+:root{
+  --canvas:#ffffff;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --hairline:#e6e6e6;
+  --hairline-soft:#f1f1f1;
+  --surface-soft:#f7f7f5;
+  --block-lime:#dceeb1;
+  --block-lilac:#c5b0f4;
+  --block-cream:#f4ecd6;
+  --block-pink:#efd4d4;
+  --block-mint:#c8e6cd;
+  --block-coral:#f3c9b6;
+  --block-navy:#1f1d3d;
+  --accent-magenta:#ff3d8b;
+  --success:#1ea64a;
+  --on-block:#000000;
+  --btn-primary-bg:#000000;
+  --btn-primary-ink:#ffffff;
+  --btn-secondary-bg:#ffffff;
+  --btn-secondary-ink:#000000;
+  --chip-bg:#f7f7f5;
+  --nav-bg:rgba(255,255,255,.92);
+  --focus:#7a5af8;
+  --radius-lg:24px;
+  --radius-md:8px;
+  --radius-pill:50px;
+  --section-gap:96px;
+  --content-max:1280px;
+  --gutter:48px;
+}
+/* 다크모드: 원본 가이드에 없어 검은 캔버스 + 네이비 블록에서 파생.
+   파스텔 블록은 어두운 배경 위에서도 읽히도록 명도를 낮춘 변형 사용 */
+html[data-theme="dark"]{
+  --canvas:#0a0a0c;
+  --ink:#ffffff;
+  --ink-soft:#e8e8e8;
+  --hairline:#2e2e33;
+  --hairline-soft:#1e1e22;
+  --surface-soft:#17171b;
+  --block-lime:#3d4a22;
+  --block-lilac:#443a6e;
+  --block-cream:#4a4028;
+  --block-pink:#4d3232;
+  --block-mint:#2c4632;
+  --block-coral:#54382a;
+  --block-navy:#26234d;
+  --on-block:#ffffff;
+  --btn-primary-bg:#ffffff;
+  --btn-primary-ink:#000000;
+  --btn-secondary-bg:#17171b;
+  --btn-secondary-ink:#ffffff;
+  --chip-bg:#1e1e22;
+  --nav-bg:rgba(10,10,12,.92);
+  --focus:#c5b0f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+body{
+  margin:0;
+  background:var(--canvas);
+  color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:1.125rem; /* 18px */
+  font-weight:400;
+  line-height:1.55;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+::selection{background:var(--block-lilac);color:#000}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button,[role="button"],select,summary,input{min-height:2.75rem}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip-link{
+  position:absolute;left:16px;top:-64px;z-index:200;
+  background:var(--btn-primary-bg);color:var(--btn-primary-ink);
+  padding:10px 20px;border-radius:var(--radius-pill);text-decoration:none;font-weight:600;
+  transition:top .2s;
+}
+.skip-link:focus{top:12px}
+.wrap{max-width:var(--content-max);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.eyebrow{
+  font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.8125rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  margin:0 0 16px;
+}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
+p{margin:0}
+.section{padding:var(--section-gap) 0 0}
+.section-head{max-width:760px;margin-bottom:40px}
+.section-head h2{font-size:clamp(2rem,4.5vw,3.25rem);line-height:1.12;font-weight:550}
+.section-head .lead{margin-top:16px;font-size:1.1875rem;line-height:1.5;color:var(--ink-soft)}
+.block{
+  border-radius:var(--radius-lg);
+  padding:48px;
+  color:var(--on-block);
+}
+.block-lime{background:var(--block-lime)}
+.block-lilac{background:var(--block-lilac)}
+.block-cream{background:var(--block-cream)}
+.block-pink{background:var(--block-pink)}
+.block-mint{background:var(--block-mint)}
+.block-coral{background:var(--block-coral)}
+.block-navy{background:var(--block-navy);color:#fff}
+.block h2{font-size:clamp(1.875rem,4vw,2.75rem);line-height:1.15;font-weight:550}
+.block .lead{margin-top:14px;font-size:1.1875rem;line-height:1.5;max-width:680px}
+
+/* ---------- 버튼: 전부 50px 알약 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:10px 24px;
+  border-radius:var(--radius-pill);
+  font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;
+  text-decoration:none;white-space:nowrap;
+  transition:transform .12s ease,background .15s ease,color .15s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-ink)}
+.btn-secondary{background:var(--btn-secondary-bg);color:var(--btn-secondary-ink);box-shadow:inset 0 0 0 1px var(--hairline)}
+.block .btn-secondary{box-shadow:none}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.btn-sm{min-height:44px;padding:8px 18px;font-size:1rem}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:9999px;background:var(--surface-soft);
+  flex:none;transition:transform .12s ease;
+}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn svg{width:20px;height:20px}
+
+/* ---------- 상단 고정 메뉴 ---------- */
+.top-nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:saturate(1.4) blur(12px);
+  backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid var(--hairline-soft);
+}
+.nav-inner{
+  max-width:var(--content-max);margin:0 auto;
+  padding:0 var(--gutter);
+  min-height:64px;
+  display:flex;align-items:center;gap:20px;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+  font-weight:700;font-size:1.0625rem;letter-spacing:-.02em;white-space:nowrap;
+  min-height:44px;
+}
+.brand-mark{width:30px;height:30px;flex:none}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav-links a{
+  text-decoration:none;font-size:1rem;font-weight:500;
+  padding:10px 12px;border-radius:9999px;white-space:nowrap;
+  display:inline-flex;align-items:center;min-height:44px;
+}
+.nav-links a:hover{background:var(--surface-soft)}
+.nav-tools{display:flex;align-items:center;gap:8px;margin-left:8px}
+.font-size-group{
+  display:flex;align-items:center;background:var(--surface-soft);
+  border-radius:var(--radius-pill);padding:3px;
+}
+.font-size-group button{
+  min-height:38px;padding:6px 12px;border-radius:var(--radius-pill);
+  font-size:.875rem;font-weight:600;white-space:nowrap;
+}
+.font-size-group button[aria-pressed="true"]{background:var(--btn-primary-bg);color:var(--btn-primary-ink)}
+.hamburger{display:none}
+.mobile-menu{display:none;border-top:1px solid var(--hairline-soft);padding:12px var(--gutter) 20px}
+.mobile-menu.open{display:block}
+.mobile-menu a{
+  display:flex;align-items:center;min-height:52px;
+  text-decoration:none;font-size:1.1875rem;font-weight:550;
+  border-bottom:1px solid var(--hairline-soft);
+}
+.mobile-menu a:last-child{border-bottom:0}
+.mobile-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+/* ---------- 첫 화면 ---------- */
+.hero{padding:72px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{
+  font-size:clamp(2.75rem,6.5vw,5.375rem);
+  line-height:1.04;font-weight:550;letter-spacing:-.03em;
+}
+.hero h1 .hl{
+  background:linear-gradient(transparent 62%,var(--block-lime) 62%);
+  padding:0 .08em;
+}
+html[data-theme="dark"] .hero h1 .hl{background:linear-gradient(transparent 62%,var(--block-lilac) 62%)}
+.hero-sub{margin-top:24px;font-size:1.25rem;line-height:1.5;color:var(--ink-soft);max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-note{margin-top:20px;font-size:.9375rem;color:var(--ink-soft)}
+.hero-art{width:100%;height:auto;display:block}
+.hero-info{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;
+}
+.info-tile{
+  background:var(--surface-soft);border-radius:var(--radius-md);
+  padding:20px 22px;
+}
+.info-tile .k{
+  font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;
+}
+.info-tile .v{font-size:1.1875rem;font-weight:650;line-height:1.35}
+.info-tile .s{font-size:.9375rem;color:var(--ink-soft);margin-top:4px}
+
+/* ---------- 빠른 안내 ---------- */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.quick-card{
+  display:block;text-decoration:none;
+  border:1px solid var(--hairline);border-radius:var(--radius-lg);
+  padding:26px;background:var(--canvas);
+  transition:border-color .15s ease;
+}
+.quick-card:hover{border-color:var(--ink)}
+.quick-dot{width:14px;height:14px;border-radius:9999px;margin-bottom:18px}
+.quick-card h3{font-size:1.25rem;font-weight:650}
+.quick-card p{margin-top:8px;font-size:1rem;line-height:1.5;color:var(--ink-soft)}
+.quick-card .go{margin-top:16px;font-weight:650;font-size:1rem;display:inline-flex;gap:6px;align-items:center}
+
+/* ---------- 교수자 소개 ---------- */
+.profile-grid{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start}
+.profile-photo{
+  border-radius:var(--radius-lg);overflow:hidden;background:var(--block-lilac);
+  aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;
+}
+.profile-photo svg{width:72%;height:auto}
+.profile-caption{margin-top:12px;font-size:.9375rem;color:var(--ink-soft);text-align:center}
+.profile-name{font-size:clamp(2rem,4vw,3rem);font-weight:600;line-height:1.15}
+.profile-role{margin-top:10px;font-size:1.25rem;color:var(--ink-soft)}
+.profile-quote{
+  margin-top:28px;font-size:1.375rem;line-height:1.5;font-weight:500;max-width:640px;
+}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tag{
+  background:var(--chip-bg);border-radius:var(--radius-pill);
+  padding:8px 16px;font-size:.9375rem;font-weight:600;
+  display:inline-flex;align-items:center;min-height:40px;
+}
+.timeline{margin-top:44px;border-top:1px solid var(--hairline)}
+.timeline-item{
+  display:grid;grid-template-columns:150px 1fr;gap:24px;
+  padding:18px 0;border-bottom:1px solid var(--hairline-soft);
+}
+.timeline-item .when{
+  font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  font-size:.9375rem;padding-top:3px;
+}
+.timeline-item .what{font-size:1.0625rem;line-height:1.5}
+.timeline-item .what strong{font-weight:650}
+.example-note{
+  margin-top:24px;display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface-soft);border-radius:var(--radius-md);
+  padding:12px 16px;font-size:.9375rem;line-height:1.45;
+}
+
+/* ---------- 교과목 ---------- */
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.course-card{
+  background:var(--canvas);color:var(--ink);
+  border-radius:var(--radius-lg);padding:28px;
+  display:flex;flex-direction:column;gap:0;
+}
+.course-card .code{
+  font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;
+}
+.course-card h3{font-size:1.5rem;font-weight:700;line-height:1.3;margin-top:10px}
+.course-badge{
+  align-self:flex-start;background:#000;color:#fff;border-radius:var(--radius-pill);
+  padding:5px 14px;font-size:.8125rem;font-weight:700;margin-bottom:16px;
+}
+.course-meta{margin-top:18px;display:grid;gap:8px;font-size:1rem}
+.course-meta div{display:flex;gap:10px}
+.course-meta dt{flex:none;width:74px;font-weight:650}
+.course-meta dd{margin:0}
+.course-goal{margin-top:18px;font-size:1rem;line-height:1.55;color:var(--ink-soft)}
+.course-card .btn{margin-top:auto;align-self:flex-start}
+.course-card .spacer{height:24px}
+
+/* ---------- 필터 칩 ---------- */
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 24px}
+.filter-chip{
+  min-height:46px;padding:9px 20px;border-radius:var(--radius-pill);
+  background:var(--canvas);color:var(--ink);
+  box-shadow:inset 0 0 0 1px var(--hairline);
+  font-size:1rem;font-weight:600;
+  transition:background .15s ease,color .15s ease;
+}
+.filter-chip[aria-pressed="true"]{background:var(--btn-primary-bg);color:var(--btn-primary-ink);box-shadow:none}
+.block .filter-chip{box-shadow:none}
+.block .filter-chip[aria-pressed="true"]{background:#000;color:#fff}
+html[data-theme="dark"] .block .filter-chip[aria-pressed="true"]{background:#fff;color:#000}
+
+/* ---------- 주차별 강의 ---------- */
+.week-list{border-top:1px solid var(--hairline)}
+.week-row{
+  display:grid;grid-template-columns:92px 1fr auto;gap:24px;align-items:center;
+  padding:22px 4px;border-bottom:1px solid var(--hairline-soft);
+}
+.week-num{
+  font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  font-size:1rem;font-weight:500;
+}
+.week-num .n{display:block;font-size:1.75rem;font-weight:600;line-height:1.1;font-family:Inter,"Pretendard Variable",sans-serif}
+.week-main h3{font-size:1.25rem;font-weight:650;line-height:1.35}
+.week-main p{margin-top:5px;font-size:1rem;color:var(--ink-soft);line-height:1.5}
+.week-status{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.status-chip{
+  font-size:.8125rem;font-weight:700;border-radius:var(--radius-pill);
+  padding:4px 12px;display:inline-flex;align-items:center;min-height:28px;
+}
+.status-done{background:var(--block-mint);color:#000}
+.status-now{background:#000;color:#fff}
+html[data-theme="dark"] .status-now{background:#fff;color:#000}
+.status-next{background:var(--surface-soft);color:var(--ink-soft)}
+.status-mat{background:var(--surface-soft);color:var(--ink)}
+.week-action{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.week-action .hint{font-size:.8125rem;color:var(--ink-soft)}
+
+/* ---------- 수업 운영 안내 ---------- */
+.ops-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.ops-card{background:var(--canvas);color:var(--ink);border-radius:var(--radius-lg);padding:30px}
+.ops-card h3{font-size:1.375rem;font-weight:700;margin-bottom:18px}
+.eval-bar{display:flex;height:20px;border-radius:9999px;overflow:hidden;margin-bottom:18px}
+.eval-bar span{display:block;height:100%}
+.eval-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:1.0625rem}
+.eval-list li{display:flex;align-items:center;gap:10px}
+.eval-list .sw{width:14px;height:14px;border-radius:4px;flex:none}
+.eval-list .pct{margin-left:auto;font-weight:700;font-family:Inter,sans-serif}
+.plain-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:1.0625rem;line-height:1.55}
+.plain-list li{padding-left:22px;position:relative}
+.plain-list li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:9999px;background:currentColor}
+.schedule-list{list-style:none;margin:0;padding:0}
+.schedule-list li{
+  display:grid;grid-template-columns:130px 1fr;gap:16px;
+  padding:13px 0;border-bottom:1px solid var(--hairline-soft);font-size:1.0625rem;
+}
+.schedule-list li:last-child{border-bottom:0}
+.schedule-list .d{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.9375rem;padding-top:2px}
+.faq{margin-top:16px;background:var(--canvas);color:var(--ink);border-radius:var(--radius-lg);padding:14px 30px}
+.faq-item{border-bottom:1px solid var(--hairline-soft)}
+.faq-item:last-child{border-bottom:0}
+.faq-q{
+  width:100%;display:flex;align-items:center;gap:16px;text-align:left;
+  padding:20px 0;font-size:1.1875rem;font-weight:650;min-height:56px;
+}
+.faq-q .chev{margin-left:auto;flex:none;transition:transform .2s ease}
+.faq-q[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.faq-a{padding:0 0 22px;font-size:1.0625rem;line-height:1.6;color:var(--ink-soft);max-width:820px}
+.faq-a[hidden]{display:none}
+
+/* ---------- 연구 실적 ---------- */
+.research-list{border-top:1px solid var(--hairline)}
+.research-row{
+  display:grid;grid-template-columns:96px 130px 1fr;gap:20px;align-items:baseline;
+  padding:20px 4px;border-bottom:1px solid var(--hairline-soft);
+}
+.research-row .year{font-family:Inter,sans-serif;font-size:1.125rem;font-weight:650}
+.research-row .kind{
+  font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  font-size:.8125rem;letter-spacing:.04em;
+}
+.research-row h3{font-size:1.1875rem;font-weight:650;line-height:1.4}
+.research-row p{margin-top:4px;font-size:1rem;color:var(--ink-soft);line-height:1.5}
+.research-row a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 자료실 ---------- */
+.search-box{position:relative;max-width:520px;margin-top:32px}
+.search-box svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;pointer-events:none}
+.search-box input{
+  width:100%;min-height:54px;padding:12px 18px 12px 46px;
+  border:1px solid var(--hairline);border-radius:var(--radius-md);
+  background:var(--canvas);color:var(--ink);
+  font:inherit;font-size:1.0625rem;
+}
+.search-box input:focus{outline:3px solid var(--focus);outline-offset:1px;border-color:transparent}
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.resource-card{
+  background:var(--surface-soft);border-radius:var(--radius-md);padding:24px;
+  display:flex;flex-direction:column;
+}
+.resource-card .meta{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;
+}
+.file-badge{
+  font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  font-size:.75rem;font-weight:500;letter-spacing:.05em;
+  background:var(--canvas);border:1px solid var(--hairline);
+  border-radius:6px;padding:4px 9px;
+}
+.resource-card .date{font-size:.875rem;color:var(--ink-soft)}
+.resource-card h3{font-size:1.1875rem;font-weight:650;line-height:1.4}
+.resource-card p{margin-top:8px;font-size:1rem;line-height:1.55;color:var(--ink-soft)}
+.resource-card .btn{margin-top:auto;align-self:flex-start}
+.resource-card .spacer{height:20px}
+.empty-msg{
+  grid-column:1/-1;text-align:center;padding:56px 24px;
+  border:1px dashed var(--hairline);border-radius:var(--radius-lg);
+  font-size:1.125rem;color:var(--ink-soft);
+}
+
+/* ---------- 공지사항 ---------- */
+.notice-list{display:grid;gap:12px;margin-top:36px}
+.notice{
+  border:1px solid var(--hairline);border-radius:var(--radius-lg);
+  background:var(--canvas);overflow:hidden;
+}
+.notice.pinned{border-color:var(--ink)}
+.notice-q{
+  width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+  padding:20px 26px;min-height:64px;
+}
+.notice-q .pin{
+  flex:none;background:var(--accent-magenta);color:#fff;
+  font-size:.8125rem;font-weight:700;border-radius:var(--radius-pill);padding:4px 12px;
+}
+.notice-q .t{font-size:1.1875rem;font-weight:650;line-height:1.4}
+.notice-q .d{margin-left:auto;flex:none;font-size:.9375rem;color:var(--ink-soft);font-family:Inter,sans-serif}
+.notice-q .chev{flex:none;transition:transform .2s ease}
+.notice-q[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.notice-a{padding:0 26px 24px;font-size:1.0625rem;line-height:1.65;color:var(--ink-soft);max-width:860px}
+.notice-a[hidden]{display:none}
+
+/* ---------- 연락처 ---------- */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;margin-top:36px;align-items:start}
+.contact-list{display:grid;gap:0}
+.contact-item{
+  display:grid;grid-template-columns:130px 1fr;gap:20px;
+  padding:18px 0;border-bottom:1px solid rgba(255,255,255,.18);
+  font-size:1.125rem;
+}
+.contact-item:first-child{padding-top:0}
+.contact-item .k{
+  font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;padding-top:5px;
+  color:rgba(255,255,255,.75);
+}
+.contact-item a{text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+.contact-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.block-navy .btn-primary{background:#fff;color:#000}
+.block-navy .btn-secondary{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.consult-card{
+  background:rgba(255,255,255,.08);border-radius:var(--radius-lg);padding:30px;
+}
+.consult-card h3{font-size:1.375rem;font-weight:700;margin-bottom:16px}
+.consult-card ol{margin:0;padding-left:22px;display:grid;gap:10px;font-size:1.0625rem;line-height:1.6}
+.consult-card p{margin-top:16px;font-size:1rem;line-height:1.6;color:rgba(255,255,255,.85)}
+
+/* ---------- 하단 ---------- */
+footer{margin-top:var(--section-gap);border-top:1px solid var(--hairline-soft);padding:64px 0 48px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.footer-brand{font-size:1.5rem;font-weight:650;letter-spacing:-.02em}
+.footer-desc{margin-top:12px;font-size:1rem;line-height:1.6;color:var(--ink-soft);max-width:320px}
+.footer-col h3{
+  font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:16px;
+}
+.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-col a{
+  text-decoration:none;font-size:1rem;display:inline-flex;align-items:center;min-height:40px;
+}
+.footer-col a:hover{text-decoration:underline;text-underline-offset:3px}
+.footer-bottom{
+  margin-top:56px;padding-top:24px;border-top:1px solid var(--hairline-soft);
+  display:flex;flex-wrap:wrap;gap:16px;align-items:center;
+  font-size:.9375rem;color:var(--ink-soft);
+}
+.to-top{margin-left:auto}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1100px){
+  .nav-links a{padding:10px 8px;font-size:.9375rem}
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+  .course-grid,.resource-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:960px){
+  :root{--gutter:32px;--section-gap:72px}
+  .nav-links{display:none}
+  .nav-tools{margin-left:auto}
+  .nav-tools .font-size-group{display:none}
+  .hamburger{display:inline-flex}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-art{max-width:560px}
+  .profile-grid{grid-template-columns:1fr;gap:36px}
+  .profile-photo{max-width:340px}
+  .ops-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:36px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  :root{--gutter:24px}
+  .wrap{padding-left:var(--gutter);padding-right:var(--gutter)}
+  .block{
+    border-radius:0;
+    margin-left:calc(-1 * var(--gutter));
+    margin-right:calc(-1 * var(--gutter));
+    padding:40px var(--gutter);
+  }
+  .hero-info{grid-template-columns:1fr}
+  .week-row{grid-template-columns:64px 1fr;gap:16px}
+  .week-action{grid-column:2;align-items:flex-start}
+  .research-row{grid-template-columns:64px 1fr;gap:8px 16px}
+  .research-row .kind{grid-column:2}
+  .research-row .body{grid-column:2}
+  .timeline-item{grid-template-columns:1fr;gap:4px}
+  .notice-q{flex-wrap:wrap}
+  .notice-q .d{margin-left:0}
+}
+@media (max-width:560px){
+  :root{--gutter:20px;--section-gap:60px}
+  .hero{padding-top:44px}
+  .hero h1{font-size:2.625rem}
+  .hero-cta .btn{width:100%}
+  .quick-grid,.course-grid,.resource-grid{grid-template-columns:1fr}
+  .brand span{font-size:1rem}
+  .footer-grid{grid-template-columns:1fr}
+  .contact-item{grid-template-columns:1fr;gap:4px}
+  .schedule-list li{grid-template-columns:1fr;gap:2px}
+  .faq{padding:8px 22px}
+  .ops-card{padding:24px}
+  .to-top{margin-left:0}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<!-- ================= 상단 고정 메뉴 ================= -->
+<header class="top-nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="간호학과 강의 홈페이지 처음으로">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="18" height="18" rx="5" fill="#c5b0f4"/>
+        <rect x="21" y="1" width="18" height="18" rx="9" fill="#dceeb1"/>
+        <rect x="1" y="21" width="18" height="18" rx="9" fill="#f3c9b6"/>
+        <path d="M24 30h3l2-4 3 7 2-3h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>간호학과 강의 홈페이지</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#professor">교수자 소개</a>
+      <a href="#courses">교과목</a>
+      <a href="#weeks">주차별 강의</a>
+      <a href="#research">연구 실적</a>
+      <a href="#resources">자료실</a>
+      <a href="#notices">공지사항</a>
+      <a href="#contact">연락처</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="font-size-group" role="group" aria-label="글자 크기 조절">
+        <button type="button" data-fontsize="normal" aria-pressed="true">보통</button>
+        <button type="button" data-fontsize="large" aria-pressed="false">크게</button>
+        <button type="button" data-fontsize="xlarge" aria-pressed="false">아주 크게</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="다크모드 켜기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      </button>
+      <button type="button" class="icon-btn hamburger" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴">
+    <a href="#professor">교수자 소개</a>
+    <a href="#courses">담당 교과목</a>
+    <a href="#weeks">주차별 강의</a>
+    <a href="#guide">수업 운영 안내</a>
+    <a href="#research">연구 실적</a>
+    <a href="#resources">자료실</a>
+    <a href="#notices">공지사항</a>
+    <a href="#contact">상담·연락처</a>
+    <div class="mobile-tools">
+      <div class="font-size-group" role="group" aria-label="글자 크기 조절">
+        <button type="button" data-fontsize="normal" aria-pressed="true">보통</button>
+        <button type="button" data-fontsize="large" aria-pressed="false">크게</button>
+        <button type="button" data-fontsize="xlarge" aria-pressed="false">아주 크게</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<div class="wrap" id="top">
+
+  <!-- ================= 첫 화면 ================= -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Nursing Lecture Home</p>
+        <h1 id="heroTitle">간호학과<br /><span class="hl">강의 홈페이지</span></h1>
+        <p class="hero-sub">
+          교수자 이름 교수 · ○○대학교 간호학과<br />
+          근거기반 간호와 간호연구·통계를 중심으로, 임상 현장의 질문을
+          데이터로 답하는 법을 함께 배웁니다.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#weeks">이번 주 강의 보기</a>
+          <a class="btn btn-secondary" href="#courses">교과목 안내</a>
+        </div>
+        <p class="hero-note">이름·소속·연락처 등 교수자 정보는 예시입니다. 실제 정보로 교체해 사용하세요.</p>
+      </div>
+      <div>
+        <!-- 간호·데이터·강의를 상징하는 추상 SVG 일러스트 (외부 이미지 없음) -->
+        <svg class="hero-art" viewBox="0 0 560 440" role="img" aria-label="심전도 곡선과 막대그래프, 도형이 어우러진 추상 일러스트">
+          <rect x="8" y="8" width="544" height="424" rx="24" fill="#f7f7f5"/>
+          <rect x="40" y="40" width="250" height="170" rx="16" fill="#c5b0f4"/>
+          <path d="M64 150h44l16-44 26 84 18-40h98" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="64" cy="78" r="10" fill="#000"/>
+          <rect x="84" y="70" width="96" height="14" rx="7" fill="#000" opacity=".55"/>
+          <rect x="322" y="40" width="198" height="170" rx="16" fill="#dceeb1"/>
+          <rect x="356" y="140" width="30" height="44" rx="6" fill="#000"/>
+          <rect x="398" y="112" width="30" height="72" rx="6" fill="#000" opacity=".65"/>
+          <rect x="440" y="84" width="30" height="100" rx="6" fill="#000" opacity=".35"/>
+          <path d="M352 128 410 100l58-26" fill="none" stroke="#ff3d8b" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="352" cy="128" r="8" fill="#ff3d8b"/>
+          <circle cx="410" cy="100" r="8" fill="#ff3d8b"/>
+          <circle cx="468" cy="74" r="8" fill="#ff3d8b"/>
+          <rect x="40" y="238" width="150" height="162" rx="16" fill="#f3c9b6"/>
+          <path d="M115 352c-34-26-48-44-48-64 0-16 12-27 26-27 9 0 17 5 22 12 5-7 13-12 22-12 14 0 26 11 26 27 0 20-14 38-48 64Z" fill="#000"/>
+          <rect x="218" y="238" width="302" height="74" rx="16" fill="#c8e6cd"/>
+          <circle cx="262" cy="275" r="18" fill="#000"/>
+          <path d="M253 275l7 7 12-13" fill="none" stroke="#c8e6cd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="296" y="262" width="170" height="14" rx="7" fill="#000" opacity=".6"/>
+          <rect x="296" y="286" width="118" height="12" rx="6" fill="#000" opacity=".3"/>
+          <rect x="218" y="328" width="144" height="72" rx="16" fill="#f4ecd6"/>
+          <text x="242" y="378" font-family="Inter,sans-serif" font-size="34" font-weight="700" fill="#000">15주</text>
+          <rect x="378" y="328" width="142" height="72" rx="36" fill="#1f1d3d"/>
+          <text x="449" y="378" text-anchor="middle" font-family="Inter,sans-serif" font-size="24" font-weight="600" fill="#fff">START →</text>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-info">
+      <div class="info-tile">
+        <p class="k">Semester</p>
+        <p class="v">2026학년도 2학기</p>
+        <p class="s">예시 학기 정보입니다</p>
+      </div>
+      <div class="info-tile">
+        <p class="k">Class Time</p>
+        <p class="v">화요일 10:00–12:50</p>
+        <p class="s">대표 교과목 기준</p>
+      </div>
+      <div class="info-tile">
+        <p class="k">Classroom</p>
+        <p class="v">간호학관 302호</p>
+        <p class="s">실습실은 별도 공지</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 빠른 안내 ================= -->
+  <section class="section" aria-labelledby="quickTitle">
+    <div class="section-head">
+      <p class="eyebrow">Quick Guide</p>
+      <h2 id="quickTitle">자주 찾는 안내</h2>
+    </div>
+    <div class="quick-grid">
+      <a class="quick-card" href="#weeks">
+        <div class="quick-dot" style="background:#c5b0f4" aria-hidden="true"></div>
+        <h3>이번 주 수업</h3>
+        <p>주차별 주제와 학습 목표, 강의 페이지 링크를 확인하세요.</p>
+        <span class="go">주차별 강의로 →</span>
+      </a>
+      <a class="quick-card" href="#guide">
+        <div class="quick-dot" style="background:#dceeb1" aria-hidden="true"></div>
+        <h3>과제·평가 안내</h3>
+        <p>평가 비율과 과제 제출 방법, 학기 주요 일정을 모아 두었습니다.</p>
+        <span class="go">수업 운영 안내로 →</span>
+      </a>
+      <a class="quick-card" href="#contact">
+        <div class="quick-dot" style="background:#f3c9b6" aria-hidden="true"></div>
+        <h3>상담시간</h3>
+        <p>연구실 상담 가능 시간과 신청 방법을 안내합니다.</p>
+        <span class="go">상담·연락처로 →</span>
+      </a>
+      <a class="quick-card" href="#notices">
+        <div class="quick-dot" style="background:#efd4d4" aria-hidden="true"></div>
+        <h3>공지사항</h3>
+        <p>수업 변경, 과제, 시험 관련 공지를 날짜순으로 확인하세요.</p>
+        <span class="go">공지사항으로 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 교수자 소개 ================= -->
+  <section class="section" id="professor" aria-labelledby="professorTitle">
+    <div class="section-head">
+      <p class="eyebrow">Professor</p>
+      <h2 id="professorTitle">교수자 소개</h2>
+    </div>
+    <div class="profile-grid">
+      <div>
+        <div class="profile-photo" role="img" aria-label="교수자 프로필 사진 교체 자리">
+          <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <circle cx="100" cy="76" r="38" fill="#000" opacity=".8"/>
+            <path d="M28 196c8-42 38-62 72-62s64 20 72 62Z" fill="#000" opacity=".8"/>
+            <path d="M84 150h10l5-12 8 22 5-10h12" fill="none" stroke="#c5b0f4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="profile-caption">프로필 사진 교체 자리 — 실제 사진을 넣어 주세요</p>
+      </div>
+      <div>
+        <h3 class="profile-name">교수자 이름</h3>
+        <p class="profile-role">○○대학교 간호학과 교수 · 전공: 간호연구방법론 / 근거기반 간호</p>
+        <p class="profile-quote">
+          “좋은 간호는 좋은 질문에서 시작합니다. 현장에서 품은 질문을
+          연구로 다듬고, 결과를 다시 환자에게 돌려주는 과정을 함께 연습합니다.”
+        </p>
+        <div class="tag-row" aria-label="연구 관심 분야">
+          <span class="tag">근거기반 간호</span>
+          <span class="tag">간호연구방법론</span>
+          <span class="tag">보건통계</span>
+          <span class="tag">환자안전</span>
+          <span class="tag">간호교육</span>
+        </div>
+        <div class="timeline" aria-label="학력 및 경력">
+          <div class="timeline-item">
+            <span class="when">20XX – 현재</span>
+            <p class="what"><strong>○○대학교 간호학과 교수</strong> — 간호연구 및 통계, 근거기반 간호실무 담당</p>
+          </div>
+          <div class="timeline-item">
+            <span class="when">20XX – 20XX</span>
+            <p class="what"><strong>○○대학교 간호학과 부교수</strong> — 대학원 연구방법론 강의</p>
+          </div>
+          <div class="timeline-item">
+            <span class="when">20XX</span>
+            <p class="what"><strong>간호학 박사</strong> — ○○대학교 대학원 (학위논문 주제를 적어 주세요)</p>
+          </div>
+          <div class="timeline-item">
+            <span class="when">20XX – 20XX</span>
+            <p class="what"><strong>임상 경력</strong> — ○○병원 간호사 (근무 부서와 기간을 적어 주세요)</p>
+          </div>
+        </div>
+        <p class="example-note">위 이름·소속·경력은 교체가 필요한 예시 정보입니다. 실제 이력으로 바꿔 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 담당 교과목 ================= -->
+  <section class="section" id="courses" aria-labelledby="coursesTitle">
+    <div class="block block-lime">
+      <p class="eyebrow">Courses</p>
+      <h2 id="coursesTitle">담당 교과목 안내</h2>
+      <p class="lead">이번 학기 담당 교과목입니다. 각 카드에서 해당 교과목의 주차별 강의 목록으로 바로 이동할 수 있습니다.</p>
+      <div class="course-grid" id="courseGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= 주차별 강의 ================= -->
+  <section class="section" id="weeks" aria-labelledby="weeksTitle">
+    <div class="section-head">
+      <p class="eyebrow">Weekly Lectures</p>
+      <h2 id="weeksTitle">주차별 강의 목록</h2>
+      <p class="lead">교과목을 선택하면 1주차부터 15주차까지의 주제와 학습 목표를 볼 수 있습니다. 강의 페이지는 준비되는 대로 연결됩니다.</p>
+    </div>
+    <div class="filter-row" id="weekFilters" role="group" aria-label="교과목 선택"></div>
+    <div class="week-list" id="weekList" aria-live="polite"></div>
+  </section>
+
+  <!-- ================= 수업 운영 안내 ================= -->
+  <section class="section" id="guide" aria-labelledby="guideTitle">
+    <div class="block block-cream">
+      <p class="eyebrow">Course Guide</p>
+      <h2 id="guideTitle">수업 운영 안내</h2>
+      <p class="lead">평가 방법, 과제 제출, 학기 주요 일정을 안내합니다. 세부 기준은 교과목별 강의계획서를 함께 확인하세요.</p>
+      <div class="ops-grid">
+        <div class="ops-card">
+          <h3>평가 방법</h3>
+          <div class="eval-bar" role="img" aria-label="평가 비율: 중간시험 30퍼센트, 기말시험 30퍼센트, 과제 25퍼센트, 참여·발표 15퍼센트">
+            <span style="width:30%;background:#c5b0f4"></span>
+            <span style="width:30%;background:#1f1d3d"></span>
+            <span style="width:25%;background:#f3c9b6"></span>
+            <span style="width:15%;background:#c8e6cd"></span>
+          </div>
+          <ul class="eval-list">
+            <li><span class="sw" style="background:#c5b0f4" aria-hidden="true"></span>중간시험<span class="pct">30%</span></li>
+            <li><span class="sw" style="background:#1f1d3d" aria-hidden="true"></span>기말시험<span class="pct">30%</span></li>
+            <li><span class="sw" style="background:#f3c9b6" aria-hidden="true"></span>과제<span class="pct">25%</span></li>
+            <li><span class="sw" style="background:#c8e6cd" aria-hidden="true"></span>참여·발표<span class="pct">15%</span></li>
+          </ul>
+          <p style="margin-top:16px;font-size:1rem;color:var(--ink-soft)">비율은 예시입니다. 교과목마다 다를 수 있으니 강의계획서 기준을 따릅니다.</p>
+        </div>
+        <div class="ops-card">
+          <h3>과제 제출 안내</h3>
+          <ul class="plain-list">
+            <li>과제는 안내된 제출처(LMS 과제함 등)로 마감 일시까지 제출합니다.</li>
+            <li>파일명은 <strong>학번_이름_과제명</strong> 형식으로 저장해 주세요.</li>
+            <li>인용한 문헌은 참고문헌 목록에 빠짐없이 적어 주세요.</li>
+            <li>마감 이후 제출은 강의계획서의 감점 기준을 적용합니다.</li>
+            <li>제출 후에는 제출 완료 화면을 확인하고, 오류가 있으면 즉시 메일로 알려 주세요.</li>
+          </ul>
+        </div>
+        <div class="ops-card">
+          <h3>학기 주요 일정</h3>
+          <ul class="schedule-list">
+            <li><span class="d">1주차</span><span>개강 · 오리엔테이션</span></li>
+            <li><span class="d">4주차</span><span>1차 과제 제출 마감</span></li>
+            <li><span class="d">8주차</span><span>중간시험</span></li>
+            <li><span class="d">12주차</span><span>조별 발표 · 2차 과제 제출 마감</span></li>
+            <li><span class="d">15주차</span><span>기말시험 · 학기 마무리</span></li>
+          </ul>
+        </div>
+        <div class="ops-card">
+          <h3>수업 자료 이용</h3>
+          <ul class="plain-list">
+            <li>주차별 강의자료는 자료실과 주차별 목록에서 확인할 수 있습니다.</li>
+            <li>실습 파일은 수업 전에 내려받아 노트북에 준비해 주세요.</li>
+            <li>자료의 무단 재배포·상업적 이용은 금지합니다.</li>
+            <li>링크가 열리지 않으면 공지사항을 먼저 확인해 주세요.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="faq" id="faqBox" aria-label="자주 묻는 질문"></div>
+    </div>
+  </section>
+
+  <!-- ================= 연구 실적 ================= -->
+  <section class="section" id="research" aria-labelledby="researchTitle">
+    <div class="section-head">
+      <p class="eyebrow">Research</p>
+      <h2 id="researchTitle">연구 실적</h2>
+      <p class="lead">논문, 학회 발표, 연구 과제, 저서와 수상 내역입니다. 아래 목록은 형식을 보여 주는 예시이므로 실제 실적으로 교체해 주세요.</p>
+    </div>
+    <div class="filter-row" id="researchFilters" role="group" aria-label="연구 실적 분류 선택"></div>
+    <div class="research-list" id="researchList" aria-live="polite"></div>
+  </section>
+
+  <!-- ================= 자료실 ================= -->
+  <section class="section" id="resources" aria-labelledby="resourcesTitle">
+    <div class="section-head">
+      <p class="eyebrow">Resources</p>
+      <h2 id="resourcesTitle">자료실</h2>
+      <p class="lead">강의자료, 실습 파일, 참고문헌, 양식과 유용한 링크를 모아 두었습니다. 검색과 분류로 빠르게 찾을 수 있습니다.</p>
+    </div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr-only" for="resourceSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">자료 검색</label>
+      <input type="search" id="resourceSearch" placeholder="자료 이름이나 설명으로 검색" autocomplete="off" />
+    </div>
+    <div class="filter-row" id="resourceFilters" role="group" aria-label="자료 분류 선택"></div>
+    <div class="resource-grid" id="resourceGrid" aria-live="polite"></div>
+  </section>
+
+  <!-- ================= 공지사항 ================= -->
+  <section class="section" id="notices" aria-labelledby="noticesTitle">
+    <div class="section-head">
+      <p class="eyebrow">Notices</p>
+      <h2 id="noticesTitle">공지사항</h2>
+      <p class="lead">수업 변경, 과제, 시험, 상담 일정 공지입니다. 제목을 누르면 내용이 펼쳐집니다.</p>
+    </div>
+    <div class="notice-list" id="noticeList"></div>
+  </section>
+
+  <!-- ================= 상담·연락처 ================= -->
+  <section class="section" id="contact" aria-labelledby="contactTitle">
+    <div class="block block-navy">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contactTitle">상담·연락처</h2>
+      <p class="lead">수업 내용, 과제, 진로에 관한 상담을 환영합니다. 아래 연락처는 예시이므로 실제 정보로 교체해 주세요.</p>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-list">
+            <div class="contact-item"><span class="k">Office</span><span>○○대학교 간호학관 000호 (연구실)</span></div>
+            <div class="contact-item"><span class="k">Email</span><a href="mailto:professor@example.ac.kr">professor@example.ac.kr</a></div>
+            <div class="contact-item"><span class="k">Phone</span><span>000-000-0000</span></div>
+            <div class="contact-item"><span class="k">Office Hours</span><span>수요일 14:00–16:00 · 목요일 10:00–12:00</span></div>
+          </div>
+          <div class="contact-cta">
+            <a class="btn btn-primary" href="mailto:professor@example.ac.kr?subject=%5B%EA%B0%84%ED%98%B8%ED%95%99%EA%B3%BC%20%EC%83%81%EB%8B%B4%20%EC%8B%A0%EC%B2%AD%5D%20%ED%95%99%EB%B2%88%20%EC%9D%B4%EB%A6%84">이메일 보내기</a>
+            <a class="btn btn-secondary" href="#notices">상담 일정 공지 보기</a>
+          </div>
+        </div>
+        <div class="consult-card">
+          <h3>상담 신청 방법</h3>
+          <ol>
+            <li>이메일 제목에 <strong>[상담 신청] 학번 이름</strong>을 적어 주세요.</li>
+            <li>상담 주제와 희망 날짜·시간을 2개 이상 적어 주세요.</li>
+            <li>확정 회신을 받은 뒤 연구실로 방문해 주세요.</li>
+          </ol>
+          <p>수업 내용 질문은 수업 시간 전후나 이메일로도 가능합니다. 답장은 보통 2~3일 안에 드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<!-- ================= 하단 ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">간호학과 강의 홈페이지</p>
+        <p class="footer-desc">○○대학교 간호학과 교수자 이름 교수의 교과목 안내 페이지입니다. 교수자 정보는 예시이며 실제 정보로 교체해 사용하세요.</p>
+      </div>
+      <nav class="footer-col" aria-label="하단 메뉴">
+        <h3>Menu</h3>
+        <ul>
+          <li><a href="#professor">교수자 소개</a></li>
+          <li><a href="#weeks">주차별 강의</a></li>
+          <li><a href="#research">연구 실적</a></li>
+          <li><a href="#resources">자료실</a></li>
+          <li><a href="#notices">공지사항</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="교과목 바로가기">
+        <h3>Courses</h3>
+        <ul id="footerCourses"></ul>
+      </nav>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:professor@example.ac.kr">professor@example.ac.kr</a></li>
+          <li><a href="#contact">연구실·상담시간 안내</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 교수자 이름 · ○○대학교 간호학과</span>
+      <span>마지막 수정일: 2026-12-30</span>
+      <a class="btn btn-secondary btn-sm to-top" href="#top">맨 위로 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ============================================================
+   데이터 영역 — 실제 정보로 교체할 때는 이 부분만 수정하세요.
+   교수자 이름·소속·연락처·교과목·실적은 모두 예시 정보입니다.
+   주차별 강의의 url에 강의 페이지 주소를 넣으면 버튼이 활성화되고,
+   비워 두면 "준비 중"으로 표시됩니다.
+   ============================================================ */
+var COURSES = [
+  {
+    id: "research-stats",
+    code: "NUR 301 · 대표 교과목",
+    featured: true,
+    name: "간호연구 및 통계",
+    grade: "3학년",
+    credit: "3학점 (이론 2 · 실습 1)",
+    time: "화요일 10:00–12:50",
+    room: "간호학관 302호",
+    goal: "연구 질문을 세우고 자료를 분석해 결과를 해석하는 전 과정을 익힙니다. 통계 프로그램 실습을 병행합니다."
+  },
+  {
+    id: "evidence-based",
+    code: "NUR 402",
+    featured: false,
+    name: "근거기반 간호실무",
+    grade: "4학년",
+    credit: "2학점 (이론 2)",
+    time: "수요일 13:00–14:50",
+    room: "간호학관 204호",
+    goal: "임상 질문을 PICO로 다듬고, 문헌을 비판적으로 평가해 실무 적용 방안을 제안합니다."
+  },
+  {
+    id: "nursing-intro",
+    code: "NUR 101",
+    featured: false,
+    name: "간호학개론",
+    grade: "1학년",
+    credit: "2학점 (이론 2)",
+    time: "목요일 10:00–11:50",
+    room: "간호학관 101호",
+    goal: "간호의 역사와 철학, 전문직으로서의 간호사의 역할을 살펴보며 전공 학습의 기초를 다집니다."
+  }
+];
+
+/* 주차 데이터: [주제, 학습 목표, 상태(done|now|next), 자료 상태, 강의 페이지 주소] */
+var WEEKS = {
+  "research-stats": [
+    ["간호연구의 이해와 연구 윤리", "간호연구의 목적과 연구 윤리의 기본 원칙을 설명할 수 있다.", "done", "자료 있음", ""],
+    ["연구 문제와 연구 질문 세우기", "임상 현상에서 연구 가능한 질문을 도출할 수 있다.", "done", "자료 있음", ""],
+    ["문헌고찰과 이론적 기틀", "데이터베이스 검색 전략을 세우고 선행연구를 요약할 수 있다.", "done", "자료 있음", ""],
+    ["연구 설계 Ⅰ: 실험연구", "무작위배정과 대조군의 의미를 이해하고 설계를 구분할 수 있다.", "done", "자료 있음", ""],
+    ["연구 설계 Ⅱ: 비실험연구", "조사연구·코호트·사례대조 연구의 차이를 설명할 수 있다.", "done", "자료 있음", ""],
+    ["표집과 자료수집", "표집 방법과 표본 크기 산출의 기본 개념을 이해한다.", "done", "자료 있음", ""],
+    ["측정도구와 신뢰도·타당도", "신뢰도와 타당도의 종류를 구분하고 도구 평가 기준을 적용할 수 있다.", "now", "자료 있음", ""],
+    ["중간시험 및 피드백", "1~7주차 핵심 개념을 점검하고 오답을 분석한다.", "next", "준비 중", ""],
+    ["기술통계와 자료 정리", "평균·표준편차·빈도를 구하고 표와 그래프로 제시할 수 있다.", "next", "준비 중", ""],
+    ["t검정 결과 해석하기", "독립표본·대응표본 t검정의 가정과 결과표 해석 방법을 익힌다.", "next", "자료 있음", "https://gyo6star8i.github.io/t-test-lesson/"],
+    ["분산분석과 사후검정", "세 집단 이상 평균 비교의 원리와 사후검정 선택 기준을 이해한다.", "next", "준비 중", ""],
+    ["상관분석과 회귀분석 입문", "상관계수의 해석과 단순회귀 모형의 의미를 설명할 수 있다.", "next", "준비 중", ""],
+    ["카이제곱검정과 비모수 검정", "범주형 자료 분석과 비모수 검정이 필요한 상황을 구분한다.", "next", "준비 중", ""],
+    ["연구 결과 보고와 논문 작성", "연구 보고서의 구성 요소와 표·그림 제시 원칙을 적용할 수 있다.", "next", "준비 중", ""],
+    ["기말시험 및 학기 마무리", "전 범위 핵심 개념을 종합하고 연구 적용 사례를 토론한다.", "next", "준비 중", ""]
+  ],
+  "evidence-based": [
+    ["근거기반 실무의 개념", "근거기반 실무의 정의와 5단계를 설명할 수 있다.", "done", "자료 있음", ""],
+    ["임상 질문과 PICO", "임상 문제를 PICO 형식의 질문으로 전환할 수 있다.", "done", "자료 있음", ""],
+    ["근거 검색 전략", "주요 데이터베이스에서 체계적으로 문헌을 검색할 수 있다.", "done", "자료 있음", ""],
+    ["근거의 수준과 등급", "연구 설계별 근거 수준 체계를 구분할 수 있다.", "done", "자료 있음", ""],
+    ["무작위대조시험 비판적 평가", "비뚤림 위험 평가 항목을 적용할 수 있다.", "done", "자료 있음", ""],
+    ["체계적 문헌고찰 읽기", "메타분석 결과와 숲그림(forest plot)을 해석할 수 있다.", "done", "자료 있음", ""],
+    ["진단·예후 연구 평가", "민감도·특이도와 예후 연구의 평가 기준을 이해한다.", "now", "자료 있음", ""],
+    ["중간시험 및 피드백", "근거 평가 핵심 개념을 점검한다.", "next", "준비 중", ""],
+    ["질적연구 근거의 활용", "질적연구 결과를 실무에 적용하는 방법을 토론한다.", "next", "준비 중", ""],
+    ["임상실무지침 평가", "지침 평가 도구로 권고안의 질을 판단할 수 있다.", "next", "준비 중", ""],
+    ["환자 가치와 선호 반영", "공유 의사결정의 원리를 사례에 적용할 수 있다.", "next", "준비 중", ""],
+    ["실무 변화 계획 세우기", "근거 적용을 위한 변화 전략과 장애 요인을 분석한다.", "next", "준비 중", ""],
+    ["조별 프로젝트 발표 Ⅰ", "PICO 질문부터 적용안까지 발표하고 피드백을 받는다.", "next", "준비 중", ""],
+    ["조별 프로젝트 발표 Ⅱ", "발표를 마무리하고 전체 토론으로 정리한다.", "next", "준비 중", ""],
+    ["기말시험 및 학기 마무리", "전 범위를 종합하고 실무 적용 과제를 성찰한다.", "next", "준비 중", ""]
+  ],
+  "nursing-intro": [
+    ["간호란 무엇인가", "간호의 정의와 본질을 다양한 관점에서 설명할 수 있다.", "done", "자료 있음", ""],
+    ["간호의 역사", "나이팅게일 이후 간호 전문직의 발전 과정을 이해한다.", "done", "자료 있음", ""],
+    ["한국 간호의 발전", "한국 간호교육과 제도의 변천을 살펴본다.", "done", "자료 있음", ""],
+    ["간호 철학과 윤리", "간호 윤리 원칙과 윤리적 딜레마 사례를 토론한다.", "done", "자료 있음", ""],
+    ["간호이론 입문", "주요 간호이론가의 핵심 개념을 비교할 수 있다.", "done", "자료 있음", ""],
+    ["건강과 질병의 이해", "건강 개념의 변화와 건강증진의 의미를 설명할 수 있다.", "done", "자료 있음", ""],
+    ["간호과정 개요", "사정·진단·계획·수행·평가의 흐름을 이해한다.", "now", "자료 있음", ""],
+    ["중간시험 및 피드백", "1~7주차 핵심 개념을 점검한다.", "next", "준비 중", ""],
+    ["전문직으로서의 간호사", "전문직의 속성과 간호사의 역할을 분석한다.", "next", "준비 중", ""],
+    ["보건의료체계와 간호", "보건의료체계 안에서 간호의 위치를 설명할 수 있다.", "next", "준비 중", ""],
+    ["다양한 간호 현장", "병원·지역사회·학교 등 분야별 간호를 살펴본다.", "next", "준비 중", ""],
+    ["의사소통과 치료적 관계", "치료적 의사소통 기법을 사례로 연습한다.", "next", "준비 중", ""],
+    ["환자안전과 간호의 질", "환자안전 개념과 간호 질 향상의 중요성을 이해한다.", "next", "준비 중", ""],
+    ["미래 간호와 진로 탐색", "간호의 미래 전망과 진로 선택지를 탐색한다.", "next", "준비 중", ""],
+    ["기말시험 및 학기 마무리", "전 범위를 종합하고 전공 학습 계획을 세운다.", "next", "준비 중", ""]
+  ]
+};
+
+/* 연구 실적: kind는 논문/학회 발표/연구 과제/저서/수상 중 하나. url이 있으면 제목에 링크가 걸립니다. */
+var RESEARCH = [
+  { year: 2026, kind: "논문", title: "논문 제목을 입력하세요 (예시)", detail: "학술지명, 권(호), 페이지 · 공동저자 등 서지 정보를 적어 주세요.", url: "" },
+  { year: 2025, kind: "논문", title: "논문 제목을 입력하세요 (예시)", detail: "학술지명, 권(호), 페이지 · DOI가 있으면 제목에 링크를 연결할 수 있습니다.", url: "" },
+  { year: 2025, kind: "학회 발표", title: "학회 발표 제목을 입력하세요 (예시)", detail: "학회명, 개최지, 발표 형식(구두/포스터)을 적어 주세요.", url: "" },
+  { year: 2024, kind: "연구 과제", title: "연구 과제명을 입력하세요 (예시)", detail: "지원 기관, 연구 기간, 역할(연구책임자/공동연구자)을 적어 주세요.", url: "" },
+  { year: 2024, kind: "논문", title: "논문 제목을 입력하세요 (예시)", detail: "학술지명, 권(호), 페이지 등 서지 정보를 적어 주세요.", url: "" },
+  { year: 2023, kind: "저서", title: "저서 제목을 입력하세요 (예시)", detail: "출판사, 출판 연도, 담당 장을 적어 주세요.", url: "" },
+  { year: 2023, kind: "수상", title: "수상명을 입력하세요 (예시)", detail: "수여 기관과 수상 사유를 적어 주세요.", url: "" }
+];
+
+/* 자료실: url에 실제 파일·페이지 주소를 넣으면 버튼이 활성화됩니다. */
+var RESOURCES = [
+  { cat: "강의자료", format: "PDF", date: "2026-09-01", title: "간호연구 및 통계 강의계획서", desc: "교과목 목표, 주차별 계획, 평가 기준을 담은 강의계획서입니다.", url: "" },
+  { cat: "강의자료", format: "PDF", date: "2026-09-08", title: "1주차 강의 슬라이드 — 간호연구의 이해", desc: "연구 윤리와 간호연구의 목적을 다룬 첫 주 수업 자료입니다.", url: "" },
+  { cat: "실습 파일", format: "XLSX", date: "2026-10-13", title: "기술통계 실습 데이터", desc: "평균·표준편차·빈도 실습에 사용하는 예제 데이터 파일입니다.", url: "" },
+  { cat: "실습 파일", format: "LINK", date: "2026-10-20", title: "t검정 결과 해석하기 (참여형 수업 페이지)", desc: "t검정 결과표를 단계별로 읽는 연습을 할 수 있는 웹페이지입니다.", url: "https://gyo6star8i.github.io/t-test-lesson/" },
+  { cat: "참고문헌", format: "PDF", date: "2026-09-15", title: "문헌고찰 참고문헌 목록", desc: "연구 설계와 측정도구 관련 핵심 문헌 목록입니다.", url: "" },
+  { cat: "양식", format: "DOCX", date: "2026-09-22", title: "과제 표지·보고서 양식", desc: "과제 제출 시 사용하는 표지와 본문 서식 양식입니다.", url: "" },
+  { cat: "양식", format: "DOCX", date: "2026-10-06", title: "연구계획서 작성 양식", desc: "연구 문제, 설계, 표집 계획을 정리하는 양식입니다.", url: "" },
+  { cat: "유용한 링크", format: "LINK", date: "2026-09-01", title: "학술 데이터베이스 안내", desc: "도서관 학술 데이터베이스 접속 방법 안내 페이지로 연결할 자리입니다.", url: "" },
+  { cat: "유용한 링크", format: "LINK", date: "2026-09-01", title: "통계 프로그램 설치 안내", desc: "실습용 통계 프로그램 설치 방법 안내로 연결할 자리입니다.", url: "" }
+];
+
+/* 공지사항: pinned가 true이면 중요 공지로 고정 표시됩니다. */
+var NOTICES = [
+  { pinned: true, date: "2026-09-01", title: "수업 자료와 공지는 이 페이지에서 확인하세요", body: "주차별 강의자료와 수업 변경 공지는 이 홈페이지와 공지사항에 게시합니다. 수업 전에 해당 주차 자료를 확인하고, 실습 파일은 미리 내려받아 준비해 주세요." },
+  { pinned: true, date: "2026-10-06", title: "중간시험 범위와 형식 안내 (예시)", body: "중간시험은 1~7주차 범위에서 출제됩니다. 객관식과 단답형으로 구성되며, 계산 문제는 실습에서 다룬 수준으로 출제합니다. 세부 안내는 수업 시간에 다시 설명합니다." },
+  { pinned: false, date: "2026-10-13", title: "1차 과제 제출 마감 안내 (예시)", body: "1차 과제는 4주차 수업 전날 23:59까지 제출해 주세요. 파일명은 학번_이름_과제명 형식으로 저장하고, 제출 후 완료 화면을 확인해 주세요." },
+  { pinned: false, date: "2026-09-22", title: "상담시간 운영 안내 (예시)", body: "연구실 상담은 수요일 14:00–16:00, 목요일 10:00–12:00에 운영합니다. 이메일로 희망 시간을 보내면 확정 회신을 드립니다." }
+];
+
+var FAQS = [
+  { q: "강의자료는 어디에서 받을 수 있나요?", a: "주차별 강의 목록에서 해당 주차의 자료 상태를 확인하고, 자료실에서도 분류와 검색으로 찾을 수 있습니다. 아직 준비 중인 자료는 수업 전에 게시됩니다." },
+  { q: "과제 제출 기한을 놓치면 어떻게 되나요?", a: "마감 이후 제출은 강의계획서의 감점 기준을 적용합니다. 불가피한 사정이 있으면 마감 전에 이메일로 먼저 알려 주세요." },
+  { q: "통계 실습 파일은 어떻게 준비하나요?", a: "자료실의 실습 파일을 수업 전에 내려받아 노트북에 저장해 주세요. 프로그램 설치가 필요한 경우 공지사항의 설치 안내를 참고하세요." },
+  { q: "상담은 어떻게 신청하나요?", a: "이메일 제목에 [상담 신청] 학번 이름을 적고, 상담 주제와 희망 시간을 2개 이상 적어 보내 주세요. 확정 회신을 받은 뒤 연구실로 방문해 주시면 됩니다." },
+  { q: "시험 범위는 어디까지인가요?", a: "중간시험은 1~7주차, 기말시험은 9~14주차가 중심이며 핵심 개념은 누적 범위로 출제될 수 있습니다. 세부 범위는 시험 2주 전 공지합니다." }
+];
+
+/* ============================================================
+   화면 렌더링
+   ============================================================ */
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+/* 교과목 카드 */
+var courseGrid = $("#courseGrid");
+courseGrid.innerHTML = COURSES.map(function(c){
+  return '<article class="course-card">' +
+    (c.featured ? '<span class="course-badge">대표 교과목</span>' : '') +
+    '<p class="code">' + esc(c.code) + '</p>' +
+    '<h3>' + esc(c.name) + '</h3>' +
+    '<dl class="course-meta">' +
+      '<div><dt>대상</dt><dd>' + esc(c.grade) + '</dd></div>' +
+      '<div><dt>학점</dt><dd>' + esc(c.credit) + '</dd></div>' +
+      '<div><dt>수업 시간</dt><dd>' + esc(c.time) + '</dd></div>' +
+      '<div><dt>강의실</dt><dd>' + esc(c.room) + '</dd></div>' +
+    '</dl>' +
+    '<p class="course-goal">' + esc(c.goal) + '</p>' +
+    '<div class="spacer"></div>' +
+    '<button type="button" class="btn btn-primary btn-sm" data-course-jump="' + esc(c.id) + '">주차별 강의 보기</button>' +
+  '</article>';
+}).join("");
+
+$("#footerCourses").innerHTML = COURSES.map(function(c){
+  return '<li><a href="#weeks" data-course-jump="' + esc(c.id) + '">' + esc(c.name) + '</a></li>';
+}).join("");
+
+/* 주차별 강의 */
+var weekFilters = $("#weekFilters");
+var weekList = $("#weekList");
+var currentCourse = COURSES[0].id;
+var STATUS_LABEL = { done: "완료", now: "진행 중", next: "예정" };
+
+weekFilters.innerHTML = COURSES.map(function(c){
+  return '<button type="button" class="filter-chip" data-week-course="' + esc(c.id) + '" aria-pressed="' + (c.id === currentCourse) + '">' + esc(c.name) + '</button>';
+}).join("");
+
+function renderWeeks(){
+  var rows = WEEKS[currentCourse] || [];
+  weekList.innerHTML = rows.map(function(w, i){
+    var topic = w[0], goal = w[1], status = w[2], material = w[3], url = w[4];
+    var action = url
+      ? '<a class="btn btn-primary btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener">강의 페이지 열기</a>'
+      : '<span class="btn btn-secondary btn-sm" aria-disabled="true">강의 페이지 준비 중</span><span class="hint">추후 연결 예정</span>';
+    return '<div class="week-row">' +
+      '<div class="week-num"><span class="n">' + (i + 1) + '</span>주차</div>' +
+      '<div class="week-main">' +
+        '<h3>' + esc(topic) + '</h3>' +
+        '<p>' + esc(goal) + '</p>' +
+        '<div class="week-status">' +
+          '<span class="status-chip status-' + esc(status) + '">' + esc(STATUS_LABEL[status] || status) + '</span>' +
+          '<span class="status-chip status-mat">' + esc(material) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="week-action">' + action + '</div>' +
+    '</div>';
+  }).join("");
+  $all("[data-week-course]", weekFilters).forEach(function(btn){
+    btn.setAttribute("aria-pressed", String(btn.getAttribute("data-week-course") === currentCourse));
+  });
+}
+weekFilters.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-week-course]");
+  if (!btn) return;
+  currentCourse = btn.getAttribute("data-week-course");
+  renderWeeks();
+});
+document.addEventListener("click", function(e){
+  var jump = e.target.closest("[data-course-jump]");
+  if (!jump) return;
+  currentCourse = jump.getAttribute("data-course-jump");
+  renderWeeks();
+  document.getElementById("weeks").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+renderWeeks();
+
+/* FAQ 아코디언 */
+var faqBox = $("#faqBox");
+faqBox.innerHTML = '<h3 style="font-size:1.375rem;font-weight:700;padding:16px 0 4px">자주 묻는 질문</h3>' +
+  FAQS.map(function(f, i){
+    return '<div class="faq-item">' +
+      '<button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-' + i + '" id="faq-q-' + i + '">' +
+        '<span>' + esc(f.q) + '</span>' +
+        '<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+      '</button>' +
+      '<div class="faq-a" id="faq-a-' + i + '" role="region" aria-labelledby="faq-q-' + i + '" hidden>' + esc(f.a) + '</div>' +
+    '</div>';
+  }).join("");
+
+/* 연구 실적 */
+var RESEARCH_CATS = ["전체", "논문", "학회 발표", "연구 과제", "저서", "수상"];
+var researchFilters = $("#researchFilters");
+var researchList = $("#researchList");
+var currentResearchCat = "전체";
+researchFilters.innerHTML = RESEARCH_CATS.map(function(cat){
+  return '<button type="button" class="filter-chip" data-research-cat="' + esc(cat) + '" aria-pressed="' + (cat === currentResearchCat) + '">' + esc(cat) + '</button>';
+}).join("");
+function renderResearch(){
+  var rows = RESEARCH.filter(function(r){
+    return currentResearchCat === "전체" || r.kind === currentResearchCat;
+  }).slice().sort(function(a, b){ return b.year - a.year; });
+  researchList.innerHTML = rows.length ? rows.map(function(r){
+    var title = r.url
+      ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>'
+      : esc(r.title);
+    return '<div class="research-row">' +
+      '<span class="year">' + esc(r.year) + '</span>' +
+      '<span class="kind">' + esc(r.kind) + '</span>' +
+      '<div class="body"><h3>' + title + '</h3><p>' + esc(r.detail) + '</p></div>' +
+    '</div>';
+  }).join("") : '<p class="empty-msg">해당 분류의 실적이 없습니다.</p>';
+  $all("[data-research-cat]", researchFilters).forEach(function(btn){
+    btn.setAttribute("aria-pressed", String(btn.getAttribute("data-research-cat") === currentResearchCat));
+  });
+}
+researchFilters.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-research-cat]");
+  if (!btn) return;
+  currentResearchCat = btn.getAttribute("data-research-cat");
+  renderResearch();
+});
+renderResearch();
+
+/* 자료실 */
+var RESOURCE_CATS = ["전체", "강의자료", "실습 파일", "참고문헌", "양식", "유용한 링크"];
+var resourceFilters = $("#resourceFilters");
+var resourceGrid = $("#resourceGrid");
+var resourceSearch = $("#resourceSearch");
+var currentResourceCat = "전체";
+resourceFilters.innerHTML = RESOURCE_CATS.map(function(cat){
+  return '<button type="button" class="filter-chip" data-resource-cat="' + esc(cat) + '" aria-pressed="' + (cat === currentResourceCat) + '">' + esc(cat) + '</button>';
+}).join("");
+function renderResources(){
+  var q = resourceSearch.value.trim().toLowerCase();
+  var rows = RESOURCES.filter(function(r){
+    var catOk = currentResourceCat === "전체" || r.cat === currentResourceCat;
+    var qOk = !q || (r.title + " " + r.desc + " " + r.cat).toLowerCase().indexOf(q) !== -1;
+    return catOk && qOk;
+  }).slice().sort(function(a, b){ return b.date < a.date ? -1 : 1; });
+  resourceGrid.innerHTML = rows.length ? rows.map(function(r){
+    var action = r.url
+      ? '<a class="btn btn-primary btn-sm" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + (r.format === "LINK" ? "링크 열기" : "자료 열기") + '</a>'
+      : '<span class="btn btn-secondary btn-sm" aria-disabled="true">주소 연결 예정</span>';
+    return '<article class="resource-card">' +
+      '<div class="meta"><span class="file-badge">' + esc(r.format) + '</span>' +
+      '<span class="file-badge">' + esc(r.cat) + '</span>' +
+      '<span class="date">' + esc(r.date) + '</span></div>' +
+      '<h3>' + esc(r.title) + '</h3>' +
+      '<p>' + esc(r.desc) + '</p>' +
+      '<div class="spacer"></div>' + action +
+    '</article>';
+  }).join("") : '<p class="empty-msg">검색 결과가 없습니다. 다른 검색어나 분류를 선택해 보세요.</p>';
+  $all("[data-resource-cat]", resourceFilters).forEach(function(btn){
+    btn.setAttribute("aria-pressed", String(btn.getAttribute("data-resource-cat") === currentResourceCat));
+  });
+}
+resourceFilters.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-resource-cat]");
+  if (!btn) return;
+  currentResourceCat = btn.getAttribute("data-resource-cat");
+  renderResources();
+});
+resourceSearch.addEventListener("input", renderResources);
+renderResources();
+
+/* 공지사항 */
+var noticeList = $("#noticeList");
+var sortedNotices = NOTICES.slice().sort(function(a, b){
+  if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+  return b.date < a.date ? -1 : 1;
+});
+noticeList.innerHTML = sortedNotices.map(function(n, i){
+  return '<div class="notice' + (n.pinned ? ' pinned' : '') + '">' +
+    '<button type="button" class="notice-q" aria-expanded="false" aria-controls="notice-a-' + i + '" id="notice-q-' + i + '">' +
+      (n.pinned ? '<span class="pin">중요</span>' : '') +
+      '<span class="t">' + esc(n.title) + '</span>' +
+      '<span class="d">' + esc(n.date) + '</span>' +
+      '<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+    '</button>' +
+    '<div class="notice-a" id="notice-a-' + i + '" role="region" aria-labelledby="notice-q-' + i + '" hidden>' + esc(n.body) + '</div>' +
+  '</div>';
+}).join("");
+
+/* 아코디언 공통 동작 (FAQ · 공지) */
+document.addEventListener("click", function(e){
+  var btn = e.target.closest(".faq-q, .notice-q");
+  if (!btn) return;
+  var panel = document.getElementById(btn.getAttribute("aria-controls"));
+  var open = btn.getAttribute("aria-expanded") === "true";
+  btn.setAttribute("aria-expanded", String(!open));
+  if (panel) panel.hidden = open;
+});
+
+/* 글자 크기 조절 */
+var FONT_SIZES = { normal: "16px", large: "18px", xlarge: "20px" };
+function setFontSize(key){
+  document.documentElement.style.fontSize = FONT_SIZES[key] || FONT_SIZES.normal;
+  $all("[data-fontsize]").forEach(function(btn){
+    btn.setAttribute("aria-pressed", String(btn.getAttribute("data-fontsize") === key));
+  });
+}
+document.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-fontsize]");
+  if (btn) setFontSize(btn.getAttribute("data-fontsize"));
+});
+
+/* 다크모드 */
+var themeToggle = $("#themeToggle");
+function setTheme(dark){
+  if (dark) document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.removeAttribute("data-theme");
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  themeToggle.setAttribute("aria-label", dark ? "라이트모드 켜기" : "다크모드 켜기");
+}
+setTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+themeToggle.addEventListener("click", function(){
+  setTheme(document.documentElement.getAttribute("data-theme") !== "dark");
+});
+
+/* 모바일 메뉴 */
+var menuToggle = $("#menuToggle");
+var mobileMenu = $("#mobileMenu");
+function setMenu(open){
+  mobileMenu.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+}
+menuToggle.addEventListener("click", function(){
+  setMenu(!mobileMenu.classList.contains("open"));
+});
+mobileMenu.addEventListener("click", function(e){
+  if (e.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && mobileMenu.classList.contains("open")){
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+</script>
+</body>
+</html>
